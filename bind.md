@@ -1,0 +1,39 @@
+# Bind
+## Bind to a type of class (metadata)
+```c#
+// declaring binds
+[assembly: IoC.BindService(typeof(IService1),typeof(Service1))]
+[assembly: IoC.BindService(typeof(IService2),typeof(Service2))]
+```
+
+```c#
+using(var _container = new IoC.ServiceContainer()) {
+    // loading binds from assembly metadata
+    _container.Load(typeof(Program).Assembly);
+    // ...
+}
+```
+## Bind to a type of class (runtime)
+```c#
+using(var _container = new IoC.ServiceContainer()) {
+    // ...
+    // adding new bind
+    _container.Bind(typeof(IService1),typeof(Core.Service1));
+    // or
+    _container.Bind<IService1,Core.Service1>();
+    // ...
+}
+```
+## Bind to instance of class
+```c#
+using(var _container = new IoC.ServiceContainer()) {
+    // ...
+    var _obj1 = new Core.Service1();
+
+    // adding new bind to object
+    _container.Bind(typeof(IService2),_obj1);
+    // or
+    _container.Bind<IService2>(_obj1);
+    // ...
+}
+```
