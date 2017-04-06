@@ -2,8 +2,8 @@
 ## Bind to a type of class (metadata)
 ```c#
 // declaring binds
-[assembly: IoC.BindService(typeof(IService1),typeof(Service1))]
-[assembly: IoC.BindService(typeof(IService2),typeof(Service2))]
+[assembly: IoC.BindService(typeof(IService1),typeof(Service1))] // a type must be inherit from System.ComponentModel.Component
+[assembly: IoC.BindService(typeof(IService2),typeof(Service2))] // because it's will be placed into a container
 ```
 
 ```c#
