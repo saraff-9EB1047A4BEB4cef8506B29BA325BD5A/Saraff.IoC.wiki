@@ -5,7 +5,7 @@
 internal sealed class MyCustomClass {
 
     [IoC.ServiceRequired]
-    public MyCustomClass(IService1 svc1) {
+    public MyCustomClass(IService1 svc1/* , ... */) { // type of arguments of constructor can be is a interface or/and class
     }
 
     // ...
@@ -16,7 +16,8 @@ internal sealed class MyCustomClass {
 internal sealed class Service2:Component, IService2 {
 
     [IoC.ServiceRequired]
-    public Service2(IService1 svc1) {
+    public Service2(IService1 svc1/* , ... */) { // type of arguments of a constructor can be is a interface or/and a class
+
     }
 
     // ...
@@ -29,7 +30,7 @@ internal sealed class Service2:Component, IService2 {
         // ...
 
         [IoC.ServiceRequired]
-        public IService1 Svc1 {
+        public IService1 Svc1 { // type of a property can be only is a interface
             get;
             set;
         }
@@ -45,7 +46,7 @@ internal sealed class Service2:Component, IService2 {
     // ...
 
     [IoC.ServiceRequired]
-    public IService1 Svc1 {
+    public IService1 Svc1 { // type of a property can be only is a interface
         get;
         set;
     }
