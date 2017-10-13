@@ -4,3 +4,4 @@ Saraff.IoC is a container that provide lightweight dependency injection for .NET
 ## [Bind](bind)
 ## [Injection Patterns](InjectionPatterns)
 ## [Factory](Factory)
+## [Configuration](Configuration)
